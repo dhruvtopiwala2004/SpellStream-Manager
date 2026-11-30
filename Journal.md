@@ -7,3 +7,7 @@ In this phase, I created a Spell class and used an ArrayList to store 10 differe
 ## Phase 2
 
 I used the filter operation to select spells from a specific school. The lambda expression checks each spell and keeps it if the school matches. The collect operation stores the matching spells in a new list.
+
+## Phase 3
+
+I used sorted to arrange spells from highest to lowest power level. Intermediate operations like filter and sorted are lazy because they wait for a terminal operation. The collect operation executes the pipeline and creates the resulting list.

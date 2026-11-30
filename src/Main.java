@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -35,6 +34,20 @@ public class Main {
         System.out.println("\nFiltered Spells:");
 
         for (Spell spell : filteredSpells) {
+            System.out.println(spell);
+        }
+
+        List<Spell> sortedSpells = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase(selectedSchool))
+                .sorted((a, b) -> Integer.compare(
+                        b.getPowerLevel(),
+                        a.getPowerLevel()))
+                .collect(Collectors.toList());
+
+        System.out.println("\nSorted Spells:");
+
+        for (Spell spell : sortedSpells) {
             System.out.println(spell);
         }
     }
