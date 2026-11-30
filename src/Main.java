@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,6 +37,7 @@ public class Main {
             System.out.println(spell);
         }
 
+
         List<Spell> sortedSpells = spells.stream()
                 .filter(spell -> spell.getSchool()
                         .equalsIgnoreCase(selectedSchool))
@@ -51,6 +51,8 @@ public class Main {
         for (Spell spell : sortedSpells) {
             System.out.println(spell);
         }
+
+
 
         List<String> topSpells = spells.stream()
                 .filter(spell -> spell.getSchool()
@@ -67,5 +69,63 @@ public class Main {
         for (String name : topSpells) {
             System.out.println(name);
         }
+
+
+
+        System.out.println("\nValidation and Testing:");
+
+
+
+        String testSchool = "Alchemy";
+
+        List<Spell> testResults = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase(testSchool))
+                .collect(Collectors.toList());
+
+        if (testResults.isEmpty()) {
+            System.out.println("No spells found for " + testSchool);
+        } else {
+            for (Spell spell : testResults) {
+                System.out.println(spell);
+            }
+        }
+
+
+
+        spells.add(new Spell("Dark Mist", 90, "Necromancy"));
+
+        List<Spell> samePowerSpells = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase("Necromancy"))
+                .sorted((a, b) -> Integer.compare(
+                        b.getPowerLevel(),
+                        a.getPowerLevel()))
+                .collect(Collectors.toList());
+
+        System.out.println("\nTesting Equal Power Levels:");
+
+        for (Spell spell : samePowerSpells) {
+            System.out.println(spell);
+        }
+
+        List<String> illusionSpells = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase("Illusion"))
+                .sorted((a, b) -> Integer.compare(
+                        b.getPowerLevel(),
+                        a.getPowerLevel()))
+                .map(spell -> spell.getName())
+                .limit(3)
+                .collect(Collectors.toList());
+
+        System.out.println("\nTop Illusion Spells:");
+
+        for (String name : illusionSpells) {
+            System.out.println(name);
+        }
+
+        System.out.println("\nTotal spells: " + spells.size());
+        System.out.println("Validation completed!");
     }
 }

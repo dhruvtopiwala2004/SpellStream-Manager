@@ -15,3 +15,7 @@ I used sorted to arrange spells from highest to lowest power level. Intermediate
 ## Phase 4
 
 My stream pipeline starts with the ArrayList of spells. I use filter to select the school, sorted to rank the spells, map to extract their names, and limit to keep the top three. Finally, collect stores the results in a new list.
+
+## Phase 5
+
+I tested the program with an unavailable school, spells with equal power levels, and a different school of magic. AI suggested testing empty results and duplicate power levels. These tests helped me understand how streams handle different situations.
