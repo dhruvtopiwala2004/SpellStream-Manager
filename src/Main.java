@@ -1,4 +1,7 @@
+
 import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -16,10 +19,22 @@ public class Main {
         spells.add(new Spell("Phantom Walk", 75, "Illusion"));
         spells.add(new Spell("Meteor Strike", 99, "Evocation"));
 
-        System.out.println("Intergalactic Spell Archive");
-        System.out.println("---------------------------");
+        System.out.println("All Spells:");
 
         for (Spell spell : spells) {
+            System.out.println(spell);
+        }
+
+        String selectedSchool = "Necromancy";
+
+        List<Spell> filteredSpells = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase(selectedSchool))
+                .collect(Collectors.toList());
+
+        System.out.println("\nFiltered Spells:");
+
+        for (Spell spell : filteredSpells) {
             System.out.println(spell);
         }
     }

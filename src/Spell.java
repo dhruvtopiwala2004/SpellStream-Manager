@@ -1,3 +1,4 @@
+
 public class Spell {
     private String name;
     private int powerLevel;
@@ -7,6 +8,18 @@ public class Spell {
         this.name = name;
         this.powerLevel = powerLevel;
         this.school = school;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getPowerLevel() {
+        return powerLevel;
+    }
+
+    public String getSchool() {
+        return school;
     }
 
     @Override
