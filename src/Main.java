@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -49,6 +50,22 @@ public class Main {
 
         for (Spell spell : sortedSpells) {
             System.out.println(spell);
+        }
+
+        List<String> topSpells = spells.stream()
+                .filter(spell -> spell.getSchool()
+                        .equalsIgnoreCase(selectedSchool))
+                .sorted((a, b) -> Integer.compare(
+                        b.getPowerLevel(),
+                        a.getPowerLevel()))
+                .map(spell -> spell.getName())
+                .limit(3)
+                .collect(Collectors.toList());
+
+        System.out.println("\nTop 3 Spell Names:");
+
+        for (String name : topSpells) {
+            System.out.println(name);
         }
     }
 }

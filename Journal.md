@@ -11,3 +11,7 @@ I used the filter operation to select spells from a specific school. The lambda 
 ## Phase 3
 
 I used sorted to arrange spells from highest to lowest power level. Intermediate operations like filter and sorted are lazy because they wait for a terminal operation. The collect operation executes the pipeline and creates the resulting list.
+
+## Phase 4
+
+My stream pipeline starts with the ArrayList of spells. I use filter to select the school, sorted to rank the spells, map to extract their names, and limit to keep the top three. Finally, collect stores the results in a new list.
